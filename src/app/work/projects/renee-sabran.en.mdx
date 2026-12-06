@@ -1,0 +1,391 @@
+---
+title: "Renée Sabran Hospital pier rehabilitation — accessibility for people with reduced mobility"
+publishedAt: "2026-06-01"
+summary: "First-year SeaTech project: a multidisciplinary study to rehabilitate and adapt a pier at Renée Sabran Hospital on the Giens peninsula for people with reduced mobility, combining civil engineering, corrosion protection, numerical modeling, and accessible design."
+images:
+  - "/images/projects/renee-sabran/ponton-existant.webp"
+  - "/images/projects/renee-sabran/cao-ponton.webp"
+  - "/images/projects/renee-sabran/fusion-3d.webp"
+  - "/images/projects/renee-sabran/cover.webp"
+tag: "Civil engineering"
+---
+
+## Project background
+
+**Renée Sabran Hospital** (part of the HCL — Hospices Civils de Lyon group) is a medical facility on the **Giens peninsula** in the Var department of France. The hospital specializes in rheumatology, orthopedics, and rehabilitation, and cares for many patients with mobility-related conditions. Access to the sea is an important part of their treatment.
+
+<Row gap="8" marginBottom="24">
+  <Column gap="8" fillWidth>
+    <img src="/images/projects/renee-sabran/hospital-map.webp" alt="Map of Renée Sabran Hospital and the location of the pier" style={{width: "100%", height: "auto", borderRadius: "12px", marginLeft: "auto", marginRight: "auto"}} />
+    <Text variant="body-default-xs" onBackground="neutral-weak" align="center">Map of Renée Sabran Hospital — the pier provides direct access to the sea</Text>
+  </Column>
+  <Column gap="8" fillWidth>
+    <img src="/images/projects/renee-sabran/vue-satellite.webp" alt="Satellite view of the Giens peninsula" style={{width: "100%", height: "auto", borderRadius: "12px", marginLeft: "auto", marginRight: "auto"}} />
+    <Text variant="body-default-xs" onBackground="neutral-weak" align="center">Satellite view — Giens peninsula, Mediterranean Sea (Var, France)</Text>
+  </Column>
+</Row>
+
+The existing pier is aging, **inaccessible to people with reduced mobility**, and severely degraded by marine corrosion. This first-year SeaTech project proposes a comprehensive rehabilitation solution: structural assessment, corrosion protection, architectural redesign, and compliance with accessibility standards.
+
+<img src="/images/projects/renee-sabran/ponton-existant2.webp" alt="Existing pier before rehabilitation" style={{borderRadius: "12px"}}/>
+
+<Card radius="l" padding="24" marginBottom="24" border="brand-medium">
+  <Column gap="8">
+    <Text variant="heading-strong-s">Project team — Class of 2025–2026</Text>
+    <Text variant="body-default-m" onBackground="neutral-weak">**Students:** Courtois Manon, Delchie Théo, Flinois Mathias, Mercier Gabin, Mezlef Jack, Morganti Barbara, Moussu Julian, Rendé Simon, Thenoz Matthieu, Vogel Margaux</Text>
+    <Text variant="body-default-m" onBackground="neutral-weak">**Supervisors:** C. Anthierens, E. Aragon, S. Berlioz, A-M. Dissard, J. Piazzola</Text>
+  </Column>
+</Card>
+
+---
+
+## Site analysis and marine environment
+
+### Weather and ocean conditions
+
+A detailed metocean analysis was carried out to characterize the loads the structure will experience. Wind and wave data were extracted and processed using the **JONSWAP** spectral model.
+
+<div style={{ textAlign: 'center' }}>
+  <img src="/images/projects/renee-sabran/rose-des-vents-ete.webp" align="center" alt="Summer wind rose for the Giens peninsula" style={{width: "50%", height: "auto", borderRadius: "12px", marginLeft: "auto", marginRight: "auto"}} />
+</div>
+<Text variant="body-default-xs" onBackground="neutral-weak" align="center">Wind rose — summer period</Text>
+
+The site is **relatively sheltered** by the peninsula's topography. Significant wave height (Hs) was estimated at approximately **0.8 m** under adverse conditions. This informed the structural choices, which were designed to be robust without being oversized.
+
+<div style={{ textAlign: 'center' }}>
+  <img src="/images/projects/renee-sabran/hauteur-vagues.webp" align="center" alt="Significant wave height as a function of bathymetry" style={{width: "70%", height: "auto", borderRadius: "12px", marginLeft: "auto", marginRight: "auto"}} />
+</div>
+<Text variant="body-default-xs" onBackground="neutral-weak" align="center">Change in wave height with bathymetry</Text>
+
+### Natura 2000 restrictions
+
+The Giens peninsula is part of a **Natura 2000 protected area**, which imposes strict environmental requirements on materials and all work at sea.
+
+<Row gap="8" marginBottom="24">
+  <Column gap="8" fillWidth>
+    <div style={{ display: 'flex', justifyContent: 'center' }}>
+      <img src="/images/projects/renee-sabran/natura-2000-regional.webp" align="center" alt="Regional Natura 2000 map — Giens and the Hyères Islands" style={{ width: "50%", height: "auto", borderRadius: "12px", display: "block", marginLeft: "auto", marginRight: "auto" }} />
+    </div>
+    <Text variant="body-default-xs" onBackground="neutral-weak" align="center">Regional Natura 2000 area — Giens and the Hyères Islands</Text>
+  </Column>
+</Row>
+
+### Applicable accessibility standards
+
+<Table
+  data={{
+    headers: [
+      { content: "Criterion", key: "critere" },
+      { content: "Accessibility standard", key: "norme" }
+    ],
+    rows: [
+      ["Maximum path gradient", "≤ 5%"],
+      ["Minimum clear width", "1.40 m"],
+      ["Wheelchair turning space", "1.50 m × 1.50 m"],
+      ["Handrail heights", "70 cm and 90 cm"],
+      ["Accessible door width", "≥ 90 cm"],
+      ["Tactile paving", "Required at transitions"],
+      ["Lighting", "Amber LED (Natura 2000 — marine wildlife)"]
+    ]
+  }}
+/>
+
+---
+
+## Primary structure — assessment and corrosion protection
+
+### Numerical model of the existing pier (MATLAB)
+
+A **digital twin** of the existing structure was developed in MATLAB to model the geometry of the piles, beams, and stringers, and to calculate the stresses they experience.
+
+<Column gap="8" marginBottom="24">
+  <Column gap="8" fillWidth>
+    <img src="/images/projects/renee-sabran/matlab-vue-dessus.webp" alt="MATLAB model — top view of the pier" style={{width: "100%", objectFit: "cover", borderRadius: "12px", marginLeft: "auto", marginRight: "auto"}} />
+    <Text variant="body-default-xs" onBackground="neutral-weak" align="center">MATLAB digital twin — plan view</Text>
+  </Column>
+  <Column gap="8" fillWidth>
+    <img src="/images/projects/renee-sabran/matlab-vue-profil.webp" alt="MATLAB model — side view showing the piles" style={{width: "100%", objectFit: "cover", borderRadius: "12px", marginLeft: "auto", marginRight: "auto"}} />
+    <Text variant="body-default-xs" onBackground="neutral-weak" align="center">MATLAB digital twin — side view (14 piles)</Text>
+  </Column>
+</Column>
+
+### Galvanic corrosion analysis
+
+The inspection revealed active **galvanic corrosion** between the carbon-steel IPN beams and the 316L stainless-steel fasteners. This electrochemical coupling accelerates the degradation of the carbon steel, which acts as a natural sacrificial anode.
+
+<Row gap="8" marginBottom="24">
+  <Column gap="8" fillWidth>
+    <img src="/images/projects/renee-sabran/structure-existante.webp" alt="MATLAB model — top view of the pier" style={{width: "100%", aspectRatio: "4/3", objectFit: "cover", borderRadius: "12px", marginLeft: "auto", marginRight: "auto"}} />
+    <Text variant="body-default-xs" onBackground="neutral-weak" align="center">Galvanic corrosion between IPN beams and stainless-steel parts</Text>
+  </Column>
+  <Column gap="8" fillWidth>
+    <img src="/images/projects/renee-sabran/structure-existante2.webp" alt="MATLAB model — side view showing the piles" style={{width: "100%", aspectRatio: "4/3", objectFit: "cover", borderRadius: "12px", marginLeft: "auto", marginRight: "auto"}} />
+  </Column>
+</Row>
+
+The secondary structure has been **irreversibly compromised** by corrosion and must be completely replaced. The primary structure (piles) is in better condition than expected thanks to the existing corrosion-resistant paint.
+
+### Four-part corrosion protection strategy
+
+<Table
+  data={{
+    headers: [
+      { content: "Solution", key: "sol" },
+      { content: "Description", key: "desc" },
+      { content: "Purpose", key: "objectif" }
+    ],
+    rows: [
+      ["A — HPW cleaning", "Underwater high-pressure cleaning (1,200 bar) + phosphating rust converter", "Prepare the surface to Sa 2.5"],
+      ["B — C5H epoxy coating", "Three epoxy coats + PU finish, 500 µm thickness, ACQPA C5H certification", "Long-term submerged protection"],
+      ["C — Zn-Al-In sacrificial anodes", "28 × 5 kg anodes + Ag/AgCl monitoring electrodes (3 per pair of piles)", "Active cathodic protection"],
+      ["D — Scour protection rockfill", "7 m³ of 40/80 mm crushed stone + 400 g/m² geotextile", "Stabilize the seabed"]
+    ]
+  }}
+/>
+
+<img src="/images/projects/renee-sabran/anodes-sacrificielles.jpg" alt="5 kg zinc-aluminum-indium sacrificial anodes" style={{width: "70%", height: "auto", borderRadius: "12px", marginLeft: "auto", marginRight: "auto"}} />
+<Text variant="body-default-xs" onBackground="neutral-weak" align="center">5 kg Zn-Al-In sacrificial anodes — cathodic protection</Text>
+
+---
+
+## Secondary structure — new design
+
+### Sizing and geometry
+
+### Starting point: the existing primary structure
+
+The existing primary structure — comprising **14 driven steel piles, Ø 350 mm, and UPN 200 stringers** — was retained after inspection. It forms the foundation for the entire new design.
+
+<img src="/images/projects/renee-sabran/schema-struc-existante.webp" alt="AutoCAD drawings of the existing primary structure — side and plan views" style={{width: "100%", aspectRatio: "21/9", objectFit: "cover", borderRadius: "12px", marginBottom: "8px", marginLeft: "auto", marginRight: "auto"}} />
+<Text variant="body-default-xs" onBackground="neutral-weak" align="center">Drawings of the existing structure</Text>
+
+Because the existing secondary structure was **irreversibly corroded**, all IPN decking beams were replaced. Only the piles and load-bearing UPN 200 stringers were retained and treated (solutions A+B+C described above).
+
+---
+
+### Overall concept — preliminary sketch
+
+Before any calculations, a **preliminary sketch** defined the main functional areas of the new structure: an access ramp from the shore, an upper terrace, a lower terrace, the main pier, a widened central area, and a floating pontoon at the outer end.
+
+<img src="/images/projects/renee-sabran/croquis-ensemble.webp" alt="Preliminary sketch showing the new structure's functional areas" style={{width: "60%", aspectRatio: "3/4", objectFit: "contain", borderRadius: "12px", marginBottom: "8px", background: "#f8f8f8", marginLeft: "auto", marginRight: "auto"}} />
+<Text variant="body-default-xs" onBackground="neutral-weak" align="center">Preliminary sketch — existing outline (yellow/orange), new perimeter (black); Mediterranean Sea to the south</Text>
+
+The new perimeter fits within the dimensions of the existing primary structure, with a **localized widening** at the transition area to allow wheelchair maneuvers (1.5 m turning space).
+
+---
+
+### CAD drawings of the new structure
+
+Once the concept had been approved, the exact geometry was modeled in CAD. The drawings below show the new pier in its entirety — the **usable width is 2.40 m** along its full length, exceeding the 1.40 m minimum accessibility requirement and allowing room to maneuver.
+
+<img src="/images/projects/renee-sabran/plan-cad-complet.webp" alt="Complete CAD plan of the new structure — top view" style={{width: "60%", objectFit: "contain", borderRadius: "12px", marginBottom: "8px", background: "#f4f4f8", marginLeft: "auto", marginRight: "auto"}} />
+<Text variant="body-default-xs" onBackground="neutral-weak" align="center">Complete CAD plan — top view · Orange outline = new terrace · Black dots = piles · Blue hatched area = floating pontoon</Text>
+
+---
+
+### Structural coding — primary and secondary elements
+
+The drawings use color coding to clarify the structural hierarchy:
+
+<img src="/images/projects/renee-sabran/plan-structure-complet.webp" alt="Full structural plan with primary and secondary elements color-coded" style={{width: "100%", aspectRatio: "16/5", objectFit: "contain", borderRadius: "12px", marginBottom: "8px", background: "#fff", marginLeft: "auto", marginRight: "auto"}} />
+
+<img src="/images/projects/renee-sabran/plan-legende-structure.webp" alt="Structural plan legend — red UPN 200, green primary IPN 100, blue secondary IPN 100, yellow terrace outline" style={{width: "100%", aspectRatio: "16/5", objectFit: "contain", borderRadius: "12px", marginBottom: "8px", background: "#fff", marginLeft: "auto", marginRight: "auto"}} />
+
+<Table
+  data={{
+    headers: [
+      { content: "Color", key: "couleur" },
+      { content: "Element", key: "element" },
+      { content: "Level", key: "niveau" },
+      { content: "Role", key: "role" }
+    ],
+    rows: [
+      ["🔴 Red", "UPN 200", "Primary structure", "Longitudinal load-bearing stringers fixed to the piles"],
+      ["🟢 Green", "IPN 100", "Primary structure", "Transverse bracing between the UPN stringers and piles"],
+      ["🔵 Blue", "IPN 100", "Secondary structure", "Decking crossbeams spaced 1.1 m apart and supported by UPN stringers"],
+      ["🟡 Yellow", "Terrace outline", "Tertiary structure", "Defines the accessible surface — exotic timber decking"]
+    ]
+  }}
+/>
+
+The **secondary structure** (blue IPN 100 beams) rests directly on the **UPN 200 stringers** (red) of the primary structure. The secondary IPN beams are bolted to bearing plates welded onto the UPN stringers, with no on-site welding. This makes it possible to replace an individual beam without altering the load-bearing structure.
+
+<Row gap="8" marginBottom="24">
+  <Column gap="8" fillWidth>
+    <img src="/images/projects/renee-sabran/cad-plan-dessus.webp" alt="CAD plan of the secondary structure — top view" style={{width: "100%", height: "auto", borderRadius: "12px", marginLeft: "auto", marginRight: "auto"}} />
+    <Text variant="body-default-xs" onBackground="neutral-weak" align="center">CAD plan — top view, IPN 100 beams spaced 1.1 m apart</Text>
+  </Column>
+  <Column gap="8" fillWidth>
+    <video
+      controls
+      preload="metadata"
+      playsInline
+      poster="/images/projects/renee-sabran/cao2.webp"
+      style={{ display: "block", width: "100%", height: "auto", aspectRatio: "16 / 9", borderRadius: "12px" }}
+      >
+      <source src="/images/projects/renee-sabran/cao-720p.mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+  </Column>
+</Row>
+
+### Fusion 360 3D model
+
+A complete 3D model of the new structure was created in **Autodesk Fusion 360** to validate component integration and prepare construction drawings.
+
+<img src="/images/projects/renee-sabran/cao2.webp" alt="Fusion 360 3D model of the new pier structure" style={{borderRadius: "12px"}} />
+
+<Row gap="8" marginBottom="24">
+  <Column gap="8" fillWidth>
+    <img src="/images/projects/renee-sabran/structure-existante.webp" alt="Diagram of IPN 100 and UPN 200 sections" style={{width: "100%", height: "auto", borderRadius: "12px", marginLeft: "auto", marginRight: "auto"}} />
+  </Column>
+  <Column gap="8" fillWidth>
+    <img src="/images/projects/renee-sabran/fusion-3d.webp" alt="Existing secondary structure before replacement" style={{width: "100%", height: "auto", borderRadius: "12px", marginLeft: "auto", marginRight: "auto"}} />
+  </Column>
+</Row>
+
+> 🎥 Watch the complete 3D model on the project YouTube channel: [youtube.com/@ProjetSeaTech1A](https://www.youtube.com/@ProjetSeaTech1A)
+
+---
+
+## Tertiary structure — accessibility features
+
+### Decking and floating pontoon
+
+The deck is made from **exotic hardwood** treated for the marine environment. At the end of the pier, a **3 m × 6.5 m floating pontoon** allows boats to be launched and provides direct access at sea level.
+
+<img src="/images/projects/renee-sabran/cao-ponton.webp" alt="Floating pontoon at the end of the pier — water access and water sports"/>
+
+### Seatrac water-access system
+
+To provide **independent and safe water access** for wheelchair users, the **Seatrac** system was selected: a guided ramp on rails that enables users to enter the water in their wheelchair.
+
+<Row gap="8" marginBottom="24">
+  <Column gap="8" fillWidth>
+    <img src="/images/projects/renee-sabran/seatrac-systeme.webp" alt="Seatrac system — accessible ramp into the water" style={{width: "100%", height: "auto", borderRadius: "12px", marginLeft: "auto", marginRight: "auto"}} />
+    <Text variant="body-default-xs" onBackground="neutral-weak" align="center">Seatrac system — independent water access from a wheelchair</Text>
+  </Column>
+  <Column gap="8" fillWidth>
+    <img src="/images/projects/renee-sabran/monte-pmr-rotation.webp" alt="Rotating lift for accessible water sports" style={{width: "70%", height: "auto", borderRadius: "12px", marginLeft: "auto", marginRight: "auto"}} />
+    <Text variant="body-default-xs" onBackground="neutral-weak" align="center">Rotating lift — powered transfer for accessible water sports</Text>
+  </Column>
+</Row>
+
+### Accessible marine lift
+
+For water sports such as sailing, kayaking, and paddleboarding, a **powered rotating lift** transfers the patient from the pier to the boat using a harness — a solution designed to make these activities genuinely accessible and independent.
+
+<img src="/images/projects/renee-sabran/monte-pmr-schema.webp" alt="Water-access system with a rotating lift for water sports" style={{width: "60%", height: "auto", borderRadius: "12px", marginLeft: "auto", marginRight: "auto"}} />
+<Text variant="body-default-xs" onBackground="neutral-weak" align="center">Water-access system with a rotating lift for water sports</Text>
+
+### Lighting and environmental features
+
+To comply with **Natura 2000** requirements for protecting nocturnal marine wildlife, all lighting uses **amber LEDs** (wavelength ≥ 590 nm), with no blue component harmful to marine species.
+
+<img src="/images/projects/renee-sabran/cabine-pmr.webp" alt="Accessible changing cabin plan, 200 × 200 cm, with grab rail" style={{width: "60%", height: "auto", borderRadius: "12px", marginLeft: "auto", marginRight: "auto"}} />
+<Text variant="body-default-xs" onBackground="neutral-weak" align="center">200 × 200 cm accessible changing cabin — 90 cm door, grab rails at 70 cm</Text>
+
+Other tertiary features include:
+- **Pergola** with adjustable slats for shade
+- **Eco-designed materials** (recycled wood-plastic composite for guardrails)
+- **Tactile paving** at transitions and changes in level
+- **Wheelchair turning space** of 1.5 m × 1.5 m at each end
+
+---
+
+## Installation costs and life-cycle cost analysis
+
+### Installation cost breakdown (Year 0)
+
+<Table
+  data={{
+    headers: [
+      { content: "Solution", key: "sol" },
+      { content: "Description", key: "desc" },
+      { content: "Cost excl. tax", key: "cout" }
+    ],
+    rows: [
+      ["A", "HPW cleaning of 14 piles (3 divers, 1,200 bar, rust converter)", "€16,080"],
+      ["B", "500 µm multilayer epoxy coating — 14 piles (37 m² submerged + 18 m² above water)", "€8,726"],
+      ["C", "28 × 5 kg Zn-Al-In anodes + 2 Ag/AgCl electrodes + inspection", "€6,596"],
+      ["D", "7 m³ 40/80 mm rockfill + 400 g/m² geotextile + installation", "€8,358"],
+      ["—", "Ultrasonic thickness testing (required beforehand)", "€3,500"],
+      ["—", "CPT geotechnical survey (z_fix)", "€5,800"],
+      ["Total A+B+C (required)", "", "€31,402"],
+      ["Full program A+B+C+D + preliminary work", "", "€49,060"]
+    ]
+  }}
+/>
+
+### 20-year maintenance program
+
+<Table
+  data={{
+    headers: [
+      { content: "Frequency", key: "freq" },
+      { content: "Action", key: "action" },
+      { content: "Contractor", key: "inter" },
+      { content: "Cost per visit", key: "cout" }
+    ],
+    rows: [
+      ["Monthly", "Visual inspection — rust, blistering, mechanical damage", "HRS site manager", "€0"],
+      ["Twice a year", "Measure anode potential (Ag/AgCl electrode)", "Marine technician", "€600"],
+      ["Twice a year", "Bathymetric survey beneath piles (portable sounder)", "Marine technician", "€400"],
+      ["Annually (Oct.)", "Partially remove decking, inspect, and touch up paint", "Marine contractor", "€2,800"],
+      ["Every 5 years", "Replace all Zn-Al-In anodes (21 anodes)", "Qualified diver", "€3,260"],
+      ["Every 5 years", "Measure wall thickness (underwater ultrasound)", "PMS engineering firm", "€5,500"],
+      ["Every 10 years", "Renew epoxy coating (HPW cleaning + coats 2 and 3)", "Marine contractor", "€12,000"],
+      ["Every 10 years", "Full structural recalculation using measured sections", "Structural engineering firm", "€4,500"],
+      ["Year 20", "Final assessment — replacement vs. 10-year extension", "Structural engineering firm", "€4,000"]
+    ]
+  }}
+/>
+
+### 20-year life-cycle cost analysis
+
+<Card radius="l" padding="24" marginBottom="24" border="brand-medium">
+  <Column gap="8">
+    <Text variant="heading-strong-s">20-year life-cycle cost (LCC₂₀)</Text>
+    <Text variant="body-default-m" onBackground="neutral-weak">**Installation cost C_install** = €49,060</Text>
+    <Text variant="body-default-m" onBackground="neutral-weak">**Discounted maintenance cost C_maint** ≈ €138,323 (discount rate r = 3%)</Text>
+    <Text variant="heading-strong-m">LCC₂₀ ≈ €187,383 excl. tax</Text>
+    <Text variant="body-default-xs" onBackground="neutral-weak">The hospital's initial budget was €150,000 excl. tax. The approximately 25% overrun is mainly due to incorporating a structured preventive maintenance program over two decades, which is essential to the structure's long-term durability.</Text>
+  </Column>
+</Card>
+
+---
+
+## Skills applied
+
+- **Project management** — coordinating a team of 10 students and planning milestones
+- **Oceanography / meteorology** — processing wave and wind data, JONSWAP model, spectral analysis
+- **Structural mechanics** — IPN/UPN sizing, stress calculations, safety margins
+- **Electrochemistry / corrosion** — galvanic corrosion, cathodic protection, ACQPA C5H paint systems
+- **Numerical modeling** — MATLAB digital twin, Fusion 360 3D modeling
+- **Regulations** — accessibility standards and Natura 2000 protected marine areas
+- **Economic analysis** — life-cycle cost (LCC), 20-year financial discounting
+
+---
+
+## Conclusion
+
+This project illustrates the complexity of the **trade-offs inherent in engineering**: technical constraints (structural strength and marine corrosion), regulatory requirements (accessibility and Natura 2000), environmental concerns (protected areas and eco-designed materials), and financial limits (life-cycle cost versus budget) all interact and compete in every design decision.
+
+The multidisciplinary approach — combining civil engineering, electrochemistry, wave physics, and accessible design — made it possible to propose a coherent, realistic solution that complies with Natura 2000 requirements and provides Renée Sabran Hospital patients with **genuine, independent access to water-based activities**.
+
+---
+
+## Additional documents
+
+<Row gap="16" marginTop="16">
+  <Card radius="l" padding="20" fillWidth>
+    <Row gap="16" vertical="center">
+      <Icon name="document" size="l" onBackground="brand-medium" />
+      <Column gap="4" fillWidth>
+        <Text variant="heading-strong-s">Full project report</Text>
+        <Text variant="body-default-xs" onBackground="neutral-weak">First-year project report — Renée Sabran pier rehabilitation, SeaTech 2025–2026</Text>
+      </Column>
+      <Button variant="secondary" size="s" label="View" href="/documents/Projet_Renée_Sabran.pdf" suffixIcon="chevronRight" />
+    </Row>
+  </Card>
+</Row>

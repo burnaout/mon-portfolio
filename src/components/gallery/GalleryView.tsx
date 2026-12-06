@@ -1,9 +1,11 @@
 "use client";
 
 import { Media, MasonryGrid } from "@once-ui-system/core";
-import { gallery } from "@/resources";
+import { useContent } from "@/context/LanguageContext";
 
 export default function GalleryView() {
+  const { gallery } = useContent();
+
   return (
     <MasonryGrid columns={2} s={{ columns: 1 }}>
       {gallery.images.map((image, index) => (

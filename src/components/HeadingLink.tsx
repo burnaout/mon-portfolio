@@ -4,6 +4,7 @@ import React, { JSX } from "react";
 import { Heading, Flex, IconButton, useToast } from "@once-ui-system/core";
 
 import styles from "@/components/HeadingLink.module.scss";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface HeadingLinkProps {
   id: string;
@@ -14,6 +15,7 @@ interface HeadingLinkProps {
 
 export const HeadingLink: React.FC<HeadingLinkProps> = ({ id, level, children, style }) => {
   const { addToast } = useToast();
+  const { language } = useLanguage();
 
   const copyURL = (id: string): void => {
     const url = `${window.location.origin}${window.location.pathname}#${id}`;
@@ -21,13 +23,16 @@ export const HeadingLink: React.FC<HeadingLinkProps> = ({ id, level, children, s
       () => {
         addToast({
           variant: "success",
-          message: "Link copied to clipboard.",
+          message:
+            language === "en"
+              ? "Link copied to clipboard."
+              : "Lien copié dans le presse-papiers.",
         });
       },
       () => {
         addToast({
           variant: "danger",
-          message: "Failed to copy link.",
+          message: language === "en" ? "Failed to copy link." : "Impossible de copier le lien.",
         });
       },
     );
@@ -61,7 +66,7 @@ export const HeadingLink: React.FC<HeadingLinkProps> = ({ id, level, children, s
         size="s"
         icon="openLink"
         variant="ghost"
-        tooltip="Copy"
+        tooltip={language === "en" ? "Copy" : "Copier"}
         tooltipPosition="right"
       />
     </Flex>

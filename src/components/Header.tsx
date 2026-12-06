@@ -5,13 +5,14 @@ import { useEffect, useState } from "react";
 
 import { Fade, Flex, Line, Row, ToggleButton } from "@once-ui-system/core";
 
-import { routes, display, person, about, blog, work, gallery } from "@/resources";
+import { routes, display } from "@/resources";
+import { useContent, useLanguage } from "@/context/LanguageContext";
 import { ThemeToggle } from "./ThemeToggle";
 import styles from "./Header.module.scss";
 
 type TimeDisplayProps = {
   timeZone: string;
-  locale?: string; // Optionally allow locale, defaulting to 'en-GB'
+  locale?: string;
 };
 
 const TimeDisplay: React.FC<TimeDisplayProps> = ({ timeZone, locale = "en-GB" }) => {
@@ -44,6 +45,8 @@ export default TimeDisplay;
 
 export const Header = () => {
   const pathname = usePathname() ?? "";
+  const { language, toggleLanguage } = useLanguage();
+  const { person, about, blog, work, gallery } = useContent();
 
   return (
     <>
@@ -166,6 +169,17 @@ export const Header = () => {
                   </Row>
                 </>
               )}
+
+              {/* Séparateur et bouton de langue FR / EN */}
+              <Line background="neutral-alpha-medium" vert maxHeight="24" />
+              <ToggleButton
+                prefixIcon="globe"
+                size="s"
+                label={language.toUpperCase()}
+                selected={false}
+                onClick={toggleLanguage}
+              />
+
               {display.themeSwitcher && (
                 <>
                   <Line background="neutral-alpha-medium" vert maxHeight="24" />

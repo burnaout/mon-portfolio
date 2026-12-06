@@ -3,6 +3,7 @@
 import { Card, Column, Media, Row, Avatar, Text } from "@once-ui-system/core";
 import { formatDate } from "@/utils/formatDate";
 import { person } from "@/resources";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface PostProps {
   post: any;
@@ -11,6 +12,8 @@ interface PostProps {
 }
 
 export default function Post({ post, thumbnail, direction }: PostProps) {
+  const { language } = useLanguage();
+
   return (
     <Card
       fillWidth
@@ -45,7 +48,7 @@ export default function Post({ post, thumbnail, direction }: PostProps) {
               <Text variant="label-default-s">{person.name}</Text>
             </Row>
             <Text variant="body-default-xs" onBackground="neutral-weak">
-              {formatDate(post.metadata.publishedAt, false)}
+              {formatDate(post.metadata.publishedAt, false, language === "en" ? "en-US" : "fr-FR")}
             </Text>
           </Row>
           <Text variant="heading-strong-l" wrap="balance">

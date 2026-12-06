@@ -9,6 +9,7 @@ import {
   SmartLink,
   Text,
 } from "@once-ui-system/core";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface ProjectCardProps {
   href: string;
@@ -30,6 +31,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   avatars,
   link,
 }) => {
+  const { language } = useLanguage();
+
   return (
     <Column fillWidth gap="m">
       <Carousel
@@ -69,7 +72,9 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                   style={{ margin: "0", width: "fit-content" }}
                   href={href}
                 >
-                  <Text variant="body-default-s">Découvrir le projet</Text>
+                  <Text variant="body-default-s">
+                    {language === "en" ? "Explore the project" : "Découvrir le projet"}
+                  </Text>
                 </SmartLink>
               )}
               {link && (
@@ -78,7 +83,9 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                   style={{ margin: "0", width: "fit-content" }}
                   href={link}
                 >
-                  <Text variant="body-default-s">Voir le projet</Text>
+                  <Text variant="body-default-s">
+                    {language === "en" ? "View project" : "Voir le projet"}
+                  </Text>
                 </SmartLink>
               )}
             </Flex>

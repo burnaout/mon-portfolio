@@ -4,9 +4,9 @@ import { Line, Row, Text } from "@once-ui-system/core";
 const person: Person = {
   firstName: "Gabin",
   lastName: "Mercier",
-  name: `Gabin Mercier`,
+  name: "Gabin Mercier",
   role: "Etudiant en ingénieurie",
-  avatar: "/images/PhotoProCv.png",
+  avatar: "/images/PhotoProCv.jpeg",
   email: "gabin.mercier.bao@gmail.com",
   location: "Europe/Paris", // Expecting the IANA time zone identifier, e.g., 'Europe/Vienna'
   languages: ["Francais", "Anglais"], // optional: Leave the array empty if you don't want to display languages
@@ -25,8 +25,8 @@ const social: Social = [
   {
     name: "GitHub",
     icon: "github",
-    link: "https://github.com/once-ui-system",
-    essential: true,
+    link: "https://github.com/burnaout",
+    essential: false,
   },
   {
     name: "LinkedIn",

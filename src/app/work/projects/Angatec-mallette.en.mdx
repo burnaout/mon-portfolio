@@ -1,0 +1,215 @@
+---
+title: "Quality control test case for Tec800 robot motors"
+publishedAt: "2025-06-01"
+summary: "Design of an autonomous test case for quality control of the Angatec Tec800 firefighting robot's brushless motors."
+images:
+  - "/images/projects/angatec/mallette-finale.webp"
+  - "/images/projects/angatec/malette-assemblage.webp"
+  - "/images/projects/angatec/cover.webp"
+tag: "Engineering"
+---
+
+## Background
+
+Angatec is a small and medium-sized business based in La Rochelle, specializing in the design and manufacture of robots for fire and rescue services. Its flagship product, the **Tec800**, is a tracked firefighting robot designed to operate in hazardous or inaccessible environments — industrial fires, chemical-risk areas, and confined spaces.
+
+![Angatec Tec800 robot](/images/projects/angatec/tec8002.webp)
+
+The robot is powered by two high-power brushless motors with a complex electrical architecture. The company faced a recurring problem: defective motors were only detected after being installed on the robot, leading to time-consuming disassembly and sometimes returns to the supplier.
+
+Before this project, the only available tool was proprietary software that could only be used by an expert, on a computer connected via USB, with two separate laboratory power supplies. In practice, systematic incoming quality checks were therefore impossible.
+
+---
+
+## Project objectives
+
+Design and build an **autonomous test case** that allows any operator, without prior technical knowledge, to perform a complete quality check on a brushless motor as soon as it is received — using only a standard 220 V mains socket.
+
+<Card radius="l" padding="24" marginBottom="24" border="brand-medium">
+  <Column gap="8">
+    <Text variant="heading-strong-s">Requirements</Text>
+    <Text variant="body-default-m" onBackground="neutral-weak">**Ease of use** — no expertise required; all instructions are displayed on screen.</Text>
+    <Text variant="body-default-m" onBackground="neutral-weak">**Self-contained operation** — no external equipment; only a 220 V mains connection is needed.</Text>
+    <Text variant="body-default-m" onBackground="neutral-weak">**Comprehensive testing** — all four quality-validation tests can be performed.</Text>
+  </Column>
+</Card>
+
+---
+
+## The four validation tests
+
+The specifications were drawn up with Angatec's electromechanical lead around four tests:
+
+<Table
+  data={{
+    headers: [
+      { content: "Test", key: "test" },
+      { content: "Description", key: "desc" }
+    ],
+    rows: [
+      ["Brake test", "Apply 25 V to the brake cable and visually verify that the brake releases."],
+      ["BADJ test", "Take three successive measurements of the encoder/motor angle; low dispersion is required."],
+      ["Open loop", "Check clockwise and counter-clockwise rotation without encoder feedback."],
+      ["Closed loop", "Accelerate, maintain speed, and decelerate using encoder feedback; verify the setpoint."]
+    ]
+  }}
+/>
+
+---
+
+## Technology choices
+
+To replace the computer and proprietary software, I chose a **Raspberry Pi board** paired with a **touchscreen**, both built directly into the case.
+
+<Row gap="8" marginBottom="24">
+  <Column gap="8" fillWidth>
+    <img src="/images/projects/angatec/raspberry-carte-frein.webp" alt="Raspberry Pi and brake control board" style={{width: "100%", aspectRatio: "4/3", objectFit: "cover", borderRadius: "12px"}} />
+    <Text variant="body-default-xs" onBackground="neutral-weak" align="center">Raspberry Pi and brake control board</Text>
+  </Column>
+  <Column gap="8" fillWidth>
+    <img src="/images/projects/angatec/borniers-wago.webp" alt="Wago terminal blocks for connections" style={{width: "100%", aspectRatio: "4/3", objectFit: "cover", borderRadius: "12px"}} />
+    <Text variant="body-default-xs" onBackground="neutral-weak" align="center">Wago terminal blocks for connecting the motor</Text>
+  </Column>
+</Row>
+
+**Power architecture:**
+- AC/DC converter from 220 V to 50 V for the Roboteq controller
+- AC/DC converter from 220 V to 5 V for the Raspberry Pi and touchscreen
+- DC/DC converter from 50 V to 24 V for the brake circuit
+
+**Motor connections:** Wago lever terminal blocks — six 16 mm² terminals for power and eight 2.5 mm² terminals for signals — allow quick connection without tools.
+
+---
+
+## Software development
+
+### Controller communication
+
+The Roboteq controller (RGBL model) communicates using ASCII text commands over a USB serial port. I developed a **Python** communication class to encapsulate sending commands and reading responses.
+
+```python
+def write(self, command: str) -> None:
+    """Write and send a command to the console"""
+    cmd: bytes = f"{command}\r".encode(encoding="ascii")
+    if self.ser:
+        self.ser.write(data=cmd)
+        self.ser.flush()
+        sleep(self.WRITE_DEADTIME)
+```
+
+The main commands used were:
+
+| Command | Function |
+|---|---|
+| `^MMOD` | Motor mode (Open Loop / Closed Loop) |
+| `~BADJ` | Read the BADJ angle |
+| `%CLMOD` | Automatic motor/encoder configuration |
+| `!G` | Apply a rotation setpoint |
+| `?BS` | Read motor speed (rpm) |
+
+### Graphical interface
+
+Two interfaces were developed:
+- A **terminal interface (TUI)** for development
+- A **graphical interface (GUI)** using **tkinter** and **ttkbootstrap** for the touchscreen
+
+The interface is built around four reusable screen types: `InstructionFrame`, `ChoicesFrame`, `LoadingFrame`, and `UIErrorsFrame`. To keep the interface responsive while tests are running, the test program and display run on **separate threads**.
+
+<Row gap="8" marginBottom="24">
+  <Column gap="8" fillWidth>
+    <img src="/images/projects/angatec/interface-graphique.webp" alt="Interface home screen" style={{width: "100%", aspectRatio: "16/9", objectFit: "cover", borderRadius: "12px"}} />
+    <Text variant="body-default-xs" onBackground="neutral-weak" align="center">Graphical interface home screen</Text>
+  </Column>
+  <Column gap="8" fillWidth>
+    <img src="/images/projects/angatec/interface-graphique2.webp" alt="Different screens in the program" style={{width: "100%", aspectRatio: "16/9", objectFit: "cover", borderRadius: "12px"}} />
+    <Text variant="body-default-xs" onBackground="neutral-weak" align="center">Different screens used in the test program</Text>
+  </Column>
+</Row>
+
+---
+
+## Mechanical design and 3D printing
+
+All components are integrated into a **Max Case MAX 505** enclosure. I sourced 3D models of the components from 3DFindit to design a custom internal structure using CAD.
+
+<Row gap="8" marginBottom="24">
+  <Column gap="8" fillWidth>
+    <img src="/images/projects/angatec/cao-structure.webp" alt="CAD rendering of the internal structure" style={{width: "100%", aspectRatio: "4/3", objectFit: "cover", borderRadius: "12px"}} />
+    <Text variant="body-default-xs" onBackground="neutral-weak" align="center">CAD rendering of the assembled internal structure</Text>
+  </Column>
+  <Column gap="8" fillWidth>
+    <img src="/images/projects/angatec/cao-boitier.webp" alt="Components integrated into the enclosure" style={{width: "100%", aspectRatio: "4/3", objectFit: "cover", borderRadius: "12px"}} />
+    <Text variant="body-default-xs" onBackground="neutral-weak" align="center">Components integrated into the Max Case</Text>
+  </Column>
+</Row>
+
+The structure was divided into **five separate parts** (the printer bed is limited to 25 × 25 cm), each printed in approximately 18 hours on a **Bambu Lab X1 Carbon**. The parts use M3 tapped holes and M5 fasteners, with threaded inserts installed using a soldering iron.
+
+---
+
+## Electrical assembly and interface panel
+
+![Electrical assembly diagram for the test case](/images/projects/angatec/planmontage-electronique.webp)
+
+Once the parts had been printed, the electrical assembly was completed according to the detailed wiring diagram. The top of the case was closed with a **3 mm plastic panel**, laser-cut using a printed template.
+
+<Row gap="8" marginBottom="24">
+  <Column gap="8" fillWidth>
+    <img src="/images/projects/angatec/malette-assemblage.webp" alt="Test case during assembly" style={{width: "100%", aspectRatio: "4/3", objectFit: "cover", borderRadius: "12px"}} />
+    <Text variant="body-default-xs" onBackground="neutral-weak" align="center">Case during electrical assembly</Text>
+  </Column>
+  <Column gap="8" fillWidth>
+    <img src="/images/projects/angatec/decoupe-laser.webp" alt="Laser cutting the interface panel" style={{width: "100%", aspectRatio: "4/3", objectFit: "cover", borderRadius: "12px"}} />
+    <Text variant="body-default-xs" onBackground="neutral-weak" align="center">Laser-cutting the user interface panel</Text>
+  </Column>
+</Row>
+
+![Final version of the user interface panel](/images/projects/angatec/mallette-finale.webp)
+
+The case also includes a small toolbox containing wire-stripping tools and **QC Pass / QC Rejected** stickers to apply to motors after testing.
+
+---
+
+## Final result
+
+The test case was validated by running all four tests on reference motors. It now allows **any operator** to perform a complete quality check by simply connecting the motor and the case to mains power.
+
+<video
+  controls
+  preload="metadata"
+  playsInline
+  poster="/images/projects/angatec/mallette-finale.webp"
+  style={{ display: "block", width: "100%", aspectRatio: "16 / 9", borderRadius: "12px" }}
+>
+  <source src="/images/projects/angatec/mallette-fonctionnement.mp4" type="video/mp4" />
+  Your browser does not support the video tag.
+</video>
+
+At the end of my internship, an Angatec employee added a **new-robot configuration feature** to the program, demonstrating the tool's capacity to evolve.
+
+---
+
+## Skills applied
+
+- **Python** — ASCII serial communication, tkinter/ttkbootstrap GUI, multithreaded architecture
+- **3D CAD** — modeling and assembly of custom mechanical parts
+- **3D printing** — Bambu Lab X1 Carbon, functional parts with threaded inserts
+- **Electronics** — wiring diagrams, wiring, voltage converters, Roboteq motor controller
+- **Manufacturing** — laser cutting, component lists, supplier coordination
+
+---
+
+## Additional documents
+
+<Row gap="16" marginTop="16">
+  <Card radius="l" padding="20" fillWidth>
+    <Row gap="16" vertical="center">
+      <Icon name="document" size="l" onBackground="brand-medium" />
+      <Column gap="4" fillWidth>
+        <Text variant="heading-strong-s">Internship report</Text>
+        <Text variant="body-default-xs" onBackground="neutral-weak">Full report — Angatec, La Rochelle</Text>
+      </Column>
+      <Button variant="secondary" size="s" label="View" href="/documents/Rapport de stage Angatec_compressed.pdf" suffixIcon="chevronRight" />
+    </Row>
+  </Card>
+</Row>
